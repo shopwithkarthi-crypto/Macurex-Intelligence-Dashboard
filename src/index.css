@@ -1,0 +1,301 @@
+@import "tailwindcss";
+
+@custom-variant dark (&:where(.dark, .dark *));
+
+/* ------------------------------------------------------------------
+   Design tokens
+   Navy masthead, electric-blue + teal accents, cool slate neutrals.
+   Chart series slots were validated for CVD separation and contrast
+   against both chart surfaces (#ffffff light, #0d1628 dark).
+------------------------------------------------------------------- */
+:root {
+  color-scheme: light;
+  --page: #f2f5f9;
+  --surface: #ffffff;
+  --surface-2: #f6f8fb;
+  --surface-3: #eef2f7;
+  --line: #e2e8f0;
+  --line-strong: #cbd5e1;
+  --ink: #0b1a33;
+  --ink-2: #48586f;
+  --ink-3: #76859b;
+  --grid: #edf1f6;
+  --axis: #cbd3de;
+
+  --mast: #0a1f44;
+  --mast-2: #0f2a57;
+  --mast-ink: #eef3fb;
+  --mast-ink-2: #9db0cf;
+  --mast-line: rgba(255, 255, 255, 0.09);
+
+  --accent: #2563eb;
+  --accent-ink: #1d4ed8;
+  --accent-soft: rgba(37, 99, 235, 0.08);
+  --teal: #0d9488;
+
+  /* categorical series (fixed order) */
+  --c1: #2563eb;
+  --c2: #0d9488;
+  --c3: #dd7426;
+  --c4: #7c5ce6;
+  --c5: #d9548f;
+  --c-muted: #b8c3d3;
+
+  /* ordinal / sequential blue ramp (light -> dark) */
+  --s1: #cfe0fb;
+  --s2: #9fc0f5;
+  --s3: #6a9cee;
+  --s4: #3b78e4;
+  --s5: #1d56c4;
+  --s6: #143e93;
+
+  /* status: always shipped with an icon + label */
+  --good: #15803d;
+  --good-mark: #16a34a;
+  --good-soft: rgba(22, 163, 74, 0.1);
+  --warn: #b45309;
+  --warn-mark: #f59e0b;
+  --warn-soft: rgba(245, 158, 11, 0.12);
+  --crit: #c81e1e;
+  --crit-mark: #dc2626;
+  --crit-soft: rgba(220, 38, 38, 0.09);
+
+  --shadow-card: 0 1px 0 rgba(10, 31, 68, 0.03), 0 1px 2px rgba(10, 31, 68, 0.05);
+  --shadow-pop: 0 10px 30px -8px rgba(10, 31, 68, 0.22), 0 2px 6px rgba(10, 31, 68, 0.08);
+  --chrome-h: 92px;
+}
+
+.dark {
+  color-scheme: dark;
+  --page: #060b16;
+  --surface: #0d1628;
+  --surface-2: #111c32;
+  --surface-3: #16233d;
+  --line: #1b2843;
+  --line-strong: #2a3a5a;
+  --ink: #e6ecf6;
+  --ink-2: #9aa9c1;
+  --ink-3: #6c7c96;
+  --grid: #16223a;
+  --axis: #2b3a58;
+
+  --mast: #08111f;
+  --mast-2: #0d1a30;
+  --mast-ink: #e6ecf6;
+  --mast-ink-2: #8394b0;
+  --mast-line: rgba(255, 255, 255, 0.07);
+
+  --accent: #3b82f6;
+  --accent-ink: #7fb0ff;
+  --accent-soft: rgba(59, 130, 246, 0.14);
+  --teal: #14b8a6;
+
+  --c1: #3b82f6;
+  --c2: #0fa595;
+  --c3: #e57a2e;
+  --c4: #9b87f5;
+  --c5: #e36a9f;
+  --c-muted: #34445f;
+
+  --s1: #17305e;
+  --s2: #1d4589;
+  --s3: #2a5fb8;
+  --s4: #3f7de0;
+  --s5: #6ea0f0;
+  --s6: #a9c7f8;
+
+  --good: #4ade80;
+  --good-mark: #22c55e;
+  --good-soft: rgba(34, 197, 94, 0.13);
+  --warn: #fbbf24;
+  --warn-mark: #f59e0b;
+  --warn-soft: rgba(245, 158, 11, 0.14);
+  --crit: #f87171;
+  --crit-mark: #ef4444;
+  --crit-soft: rgba(239, 68, 68, 0.14);
+
+  --shadow-card: 0 0 0 transparent;
+  --shadow-pop: 0 16px 40px -12px rgba(0, 0, 0, 0.6), 0 0 0 1px rgba(255, 255, 255, 0.04);
+}
+
+@theme inline {
+  --font-sans: "Geist Variable", "Geist", ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
+
+  --color-page: var(--page);
+  --color-surface: var(--surface);
+  --color-surface-2: var(--surface-2);
+  --color-surface-3: var(--surface-3);
+  --color-line: var(--line);
+  --color-line-strong: var(--line-strong);
+  --color-ink: var(--ink);
+  --color-ink-2: var(--ink-2);
+  --color-ink-3: var(--ink-3);
+  --color-mast: var(--mast);
+  --color-mast-2: var(--mast-2);
+  --color-mast-ink: var(--mast-ink);
+  --color-mast-ink-2: var(--mast-ink-2);
+  --color-mast-line: var(--mast-line);
+  --color-accent: var(--accent);
+  --color-accent-ink: var(--accent-ink);
+  --color-accent-soft: var(--accent-soft);
+  --color-teal: var(--teal);
+  --color-good: var(--good);
+  --color-good-mark: var(--good-mark);
+  --color-good-soft: var(--good-soft);
+  --color-warn: var(--warn);
+  --color-warn-mark: var(--warn-mark);
+  --color-warn-soft: var(--warn-soft);
+  --color-crit: var(--crit);
+  --color-crit-mark: var(--crit-mark);
+  --color-crit-soft: var(--crit-soft);
+
+  --shadow-card: var(--shadow-card);
+  --shadow-pop: var(--shadow-pop);
+
+  --text-2xs: 11px;
+  --text-2xs--line-height: 14px;
+}
+
+@layer base {
+  html {
+    font-family: var(--font-sans);
+    font-size: 13px;
+    line-height: 1.45;
+    background: var(--page);
+    color: var(--ink);
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    text-rendering: optimizeLegibility;
+    font-feature-settings: "ss01", "cv11";
+  }
+  body {
+    min-height: 100dvh;
+    background: var(--page);
+  }
+  ::selection {
+    background: color-mix(in oklab, var(--accent) 26%, transparent);
+  }
+  button {
+    cursor: pointer;
+  }
+  button:disabled {
+    cursor: not-allowed;
+  }
+  :focus-visible {
+    outline: 2px solid var(--accent);
+    outline-offset: 1px;
+    border-radius: 4px;
+  }
+  * {
+    scrollbar-width: thin;
+    scrollbar-color: var(--line-strong) transparent;
+  }
+}
+
+@layer utilities {
+  .tnum {
+    font-variant-numeric: tabular-nums;
+  }
+  .no-scrollbar {
+    scrollbar-width: none;
+  }
+  .no-scrollbar::-webkit-scrollbar {
+    display: none;
+  }
+}
+
+/* Bento grid: rows are fixed to the viewport only on wide screens,
+   so desktop never scrolls while tablet/mobile flow naturally. */
+.bento {
+  display: grid;
+  gap: 10px;
+  grid-template-columns: minmax(0, 1fr);
+}
+@media (min-width: 768px) {
+  .bento {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+@media (min-width: 1280px) {
+  .bento {
+    grid-template-columns: repeat(12, minmax(0, 1fr));
+    grid-template-rows: var(--rows, auto);
+    height: 100%;
+  }
+}
+
+/* Recharts polish */
+.recharts-wrapper,
+.recharts-surface {
+  outline: none;
+}
+.recharts-wrapper *:focus {
+  outline: none;
+}
+.recharts-cartesian-axis-tick-value {
+  font-variant-numeric: tabular-nums;
+}
+.recharts-tooltip-cursor {
+  pointer-events: none;
+}
+
+/* Workflow conveyor: units travelling along the rail */
+@keyframes rail {
+  0% {
+    left: 0%;
+    opacity: 0;
+  }
+  6% {
+    opacity: 0.9;
+  }
+  94% {
+    opacity: 0.9;
+  }
+  100% {
+    left: 100%;
+    opacity: 0;
+  }
+}
+.flow-rail-dot {
+  animation: rail 7s linear infinite;
+  box-shadow: 0 0 0 2px var(--surface);
+}
+
+@keyframes ping-soft {
+  0% {
+    box-shadow: 0 0 0 0 color-mix(in oklab, var(--warn-mark) 45%, transparent);
+  }
+  70% {
+    box-shadow: 0 0 0 6px transparent;
+  }
+  100% {
+    box-shadow: 0 0 0 0 transparent;
+  }
+}
+.ping-soft {
+  animation: ping-soft 2.2s ease-out infinite;
+}
+
+@keyframes live {
+  0%,
+  100% {
+    opacity: 1;
+  }
+  50% {
+    opacity: 0.35;
+  }
+}
+.live-dot {
+  animation: live 1.8s ease-in-out infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .flow-rail-dot,
+  .ping-soft,
+  .live-dot {
+    animation: none !important;
+  }
+  .flow-rail-dot {
+    display: none;
+  }
+}
